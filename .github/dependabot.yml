@@ -12,6 +12,11 @@ updates:
       uv-dependencies:
         patterns:
           - "*"
+    ignore:
+      # Workspace members live in this repository; resolving them from PyPI
+      # makes `uv lock` fail for the Python >= 3.15 split.
+      - dependency-name: "kitsuyui-*"
+      - dependency-name: "dev-shared"
     schedule:
       interval: "weekly"
     cooldown:
