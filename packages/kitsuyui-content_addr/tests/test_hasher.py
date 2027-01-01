@@ -56,14 +56,14 @@ def test_register_hasher_factory_registers_and_passes_arguments() -> None:
     @register_hasher_factory("custom-sha1")
     def custom_factory(label: str = "default") -> HasherProtocol:
         hasher = generate_hasher("sha1")()
-        hasher.label = label  # type: ignore[attr-defined]
+        vars(hasher)["label"] = label
         return hasher
 
     assert "custom-sha1" in HASHER_REGISTRY
     assert custom_factory.__name__ == "custom_factory"
     hasher = factory("custom-sha1", label="given")
     assert hasher.output_size_bytes == 20
-    assert hasher.label == "given"  # type: ignore[attr-defined]
+    assert vars(hasher)["label"] == "given"
 
 
 @pytest.mark.usefixtures("restore_registry")
